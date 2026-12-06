@@ -31,12 +31,14 @@ api.interceptors.response.use(
 
 export const authAPI = {
   login: (username, password) => api.post("/login", { username, password }),
+  signup: (payload) => api.post("/signup", payload),
   logout: () => api.post("/logout"),
   me: () => api.get("/auth/me"),
 };
 
 export const iotAPI = {
   getDevices: () => api.get("/devices"),
+  createDevice: (payload) => api.post("/devices", payload),
   toggleDevice: (deviceId, status) => api.post(`/devices/${deviceId}/toggle`, { status }),
   getSensors: (limit = 50, deviceId = "") =>
     api.get(`/sensors?limit=${limit}${deviceId ? `&device_id=${deviceId}` : ""}`),
@@ -71,6 +73,18 @@ export const securityAPI = {
 
 export const performanceAPI = {
   getResults: (run = false) => api.get(`/performance/results?run=${run}`),
+};
+
+export const saasAPI = {
+  getPlans: () => api.get("/saas/plans"),
+  getWorkspace: () => api.get("/saas/workspace"),
+  changePlan: (plan) => api.post("/saas/plan", { plan }),
+  getTeam: () => api.get("/saas/team"),
+  inviteMember: (payload) => api.post("/saas/team/invite", payload),
+  removeMember: (id) => api.delete(`/saas/team/${id}`),
+  getApiKeys: () => api.get("/saas/api-keys"),
+  createApiKey: (payload) => api.post("/saas/api-keys", payload),
+  revokeApiKey: (id) => api.delete(`/saas/api-keys/${id}`),
 };
 
 export default api;

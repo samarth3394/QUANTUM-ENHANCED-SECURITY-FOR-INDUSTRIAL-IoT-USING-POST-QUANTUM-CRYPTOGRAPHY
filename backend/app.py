@@ -12,6 +12,7 @@ from routes.auth_routes import auth_bp
 from routes.crypto_routes import crypto_bp
 from routes.iot_routes import iot_bp
 from routes.performance_routes import performance_bp
+from routes.saas_routes import saas_bp
 from routes.security_routes import security_bp
 
 socketio = SocketIO(cors_allowed_origins="*")
@@ -35,6 +36,7 @@ def create_app():
     app.register_blueprint(crypto_bp)
     app.register_blueprint(security_bp)
     app.register_blueprint(performance_bp)
+    app.register_blueprint(saas_bp)
 
     @app.route("/", methods=["GET"])
     def index():

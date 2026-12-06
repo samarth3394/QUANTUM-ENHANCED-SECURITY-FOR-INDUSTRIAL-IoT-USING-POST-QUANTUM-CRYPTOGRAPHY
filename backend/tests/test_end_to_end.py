@@ -134,7 +134,9 @@ class QuantumIIoTSecurityTests(unittest.TestCase):
         conn.close()
         expected = {
             "admin_users",
+            "api_keys",
             "iot_devices",
+            "organizations",
             "sensor_readings",
             "cryptographic_events",
             "security_alerts",

@@ -68,7 +68,7 @@ export default function Login() {
             Quantum IoT Shield
           </h1>
           <p style={{ fontSize: "0.84rem", color: "#64748b", marginTop: "0.25rem" }}>
-            Post-Quantum Cryptography Admin Portal
+            Sign in to your QuantumShield Cloud workspace
           </p>
         </div>
 
@@ -114,8 +114,14 @@ export default function Login() {
           </button>
         </form>
 
-        <div style={{ textAlign: "center", marginTop: "1.1rem", fontSize: "0.82rem" }}>
-          <Link to="/" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>
+        <div style={{ textAlign: "center", marginTop: "1.1rem", fontSize: "0.82rem", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+          <div style={{ color: "#64748b" }}>
+            New to QuantumShield?{" "}
+            <Link to="/signup" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>
+              Create a free workspace
+            </Link>
+          </div>
+          <Link to="/" style={{ color: "#64748b", textDecoration: "none", fontWeight: 600 }}>
             ← Back to Home
           </Link>
         </div>

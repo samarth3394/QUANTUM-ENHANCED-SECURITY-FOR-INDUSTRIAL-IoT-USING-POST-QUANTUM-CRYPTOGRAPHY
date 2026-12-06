@@ -3,7 +3,9 @@ import {
   Activity,
   BarChart3,
   Cpu,
+  CreditCard,
   FileWarning,
+  Key,
   KeyRound,
   LayoutDashboard,
   Lock,
@@ -11,6 +13,7 @@ import {
   PenTool,
   ShieldAlert,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import { authAPI } from "../services/api";
 
@@ -24,6 +27,9 @@ const NAV_ITEMS = [
   { to: "/attacks", label: "Attack Simulation", icon: ShieldAlert },
   { to: "/logs", label: "Security Logs", icon: FileWarning },
   { to: "/performance", label: "Performance", icon: BarChart3 },
+  { to: "/api-keys", label: "API Keys & SDK", icon: Key },
+  { to: "/team", label: "Team & Access", icon: Users },
+  { to: "/billing", label: "Billing & Plans", icon: CreditCard },
 ];
 
 export default function Layout() {
@@ -84,8 +90,9 @@ export default function Layout() {
 
       <div className="main-area">
         <header className="topbar">
-          <div style={{ fontSize: "0.88rem", color: "var(--text-secondary)" }}>
-            Software-Simulated Industrial IoT Security Monitor
+          <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+            <strong>{user.org_name || "QuantumShield Cloud"}</strong>
+            <span className="badge badge-cyan">{(user.plan || "pro").toUpperCase()}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
             <span className="badge badge-cyan">{user.username}</span>

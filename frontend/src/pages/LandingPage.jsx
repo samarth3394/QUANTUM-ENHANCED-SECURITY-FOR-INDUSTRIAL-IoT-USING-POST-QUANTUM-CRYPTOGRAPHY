@@ -72,14 +72,27 @@ export default function LandingPage() {
           <nav className="sky-links">
             <a href="#home" className="sky-link active">Home</a>
             <a href="#features" className="sky-link">Features</a>
-            <a href="#preview" className="sky-link">Dashboard</a>
-            <a href="#architecture" className="sky-link">Architecture</a>
-            <a href="#contact" className="sky-link">Contact</a>
+            <a href="#preview" className="sky-link">Platform</a>
+            <a href="#pricing" className="sky-link">Pricing</a>
           </nav>
 
-          <button className="sky-nav-btn" onClick={handleLaunch}>
-            {isLoggedIn ? "Open Dashboard" : "Sign In"}
-          </button>
+          <div style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+            {!isLoggedIn && (
+              <button
+                className="sky-nav-btn"
+                style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}
+                onClick={() => navigate("/login")}
+              >
+                Sign In
+              </button>
+            )}
+            <button
+              className="sky-nav-btn"
+              onClick={() => navigate(isLoggedIn ? "/dashboard" : "/signup")}
+            >
+              {isLoggedIn ? "Open Dashboard" : "Start Free"}
+            </button>
+          </div>
         </header>
 
         {/* Centered Atmospheric Hero */}
@@ -244,13 +257,83 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Pricing Section */}
+        <section id="pricing" className="sky-section">
+          <h2 className="sky-section-title">Simple, Transparent SaaS Pricing</h2>
+          <p className="sky-section-sub">
+            Start free with 5 IoT devices and scale to enterprise post-quantum fleets
+          </p>
+          <div className="sky-features" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+            {[
+              {
+                id: "starter",
+                name: "Starter",
+                price: "$0",
+                desc: "For pilots & small device fleets",
+                perks: ["5 IoT devices", "10,000 PQC calls/mo", "ML-KEM-768 + AES-256-GCM", "2 team seats"],
+                cta: "Start Free",
+              },
+              {
+                id: "pro",
+                name: "Pro",
+                price: "$49",
+                desc: "For production industrial teams",
+                perks: ["50 IoT devices", "250,000 PQC calls/mo", "ML-DSA-65 + Live IDS", "10 team seats & API Keys"],
+                cta: "Start Pro Trial",
+                featured: true,
+              },
+              {
+                id: "enterprise",
+                name: "Enterprise",
+                price: "$199",
+                desc: "For critical infrastructure fleets",
+                perks: ["1,000 IoT devices", "5M PQC calls/mo", "Unlimited API Keys & RBAC", "Priority SLA & Audit Logs"],
+                cta: "Get Enterprise",
+              },
+            ].map((tier) => (
+              <div
+                className="sky-feature-card"
+                key={tier.id}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  border: tier.featured ? "2px solid #2563eb" : undefined,
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 800, fontSize: "1.05rem" }}>{tier.name}</div>
+                  <div style={{ fontSize: "1.9rem", fontWeight: 800, margin: "0.4rem 0 0.2rem", color: "#0f172a" }}>
+                    {tier.price}<span style={{ fontSize: "0.85rem", fontWeight: 500, color: "#64748b" }}>/mo</span>
+                  </div>
+                  <div style={{ fontSize: "0.82rem", color: "#475569", marginBottom: "0.85rem" }}>{tier.desc}</div>
+                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.1rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                    {tier.perks.map((p) => (
+                      <li key={p} style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontSize: "0.82rem", color: "#334155" }}>
+                        <CheckCircle2 size={14} color="#16a34a" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  className="btn"
+                  style={{ width: "100%" }}
+                  onClick={() => navigate(`/signup?plan=${tier.id}`)}
+                >
+                  {tier.cta}
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Footer */}
         <footer className="sky-footer" id="architecture">
           <div>
-            <strong>Quantum-Enhanced Industrial IoT Security</strong> — NIST FIPS 203 &amp; FIPS 204
+            <strong>QuantumShield Cloud</strong> — NIST FIPS 203 &amp; FIPS 204 Post-Quantum IoT SaaS
           </div>
           <div id="contact">
-            Final Year Engineering Project • Flask + SQLite + React.js
+            Multi-Tenant PQC Security Platform • Flask + SQLite + React.js
           </div>
         </footer>
       </div>
