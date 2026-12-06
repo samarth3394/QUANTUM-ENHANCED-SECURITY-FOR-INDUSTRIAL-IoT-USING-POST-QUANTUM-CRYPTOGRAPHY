@@ -92,11 +92,11 @@ export default function SensorMonitoring() {
         <div style={{ height: "250px" }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="seq" stroke="#64748b" fontSize={11} />
               <YAxis stroke="#64748b" fontSize={11} />
-              <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
-              <Line type="monotone" dataKey="value" stroke="#38bdf8" strokeWidth={2} />
+              <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", color: "#0f172a" }} />
+              <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={2.5} />
             </LineChart>
           </ResponsiveContainer>
         </div>

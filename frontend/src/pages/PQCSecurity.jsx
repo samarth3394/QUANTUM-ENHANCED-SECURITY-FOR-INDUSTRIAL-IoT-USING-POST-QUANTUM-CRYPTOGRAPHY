@@ -64,7 +64,7 @@ export default function PQCSecurity() {
             </div>
             <div>
               <div className="stat-label">Derived AES Key</div>
-              <div style={{ marginTop: "0.3rem", color: "#34d399" }}>
+              <div style={{ marginTop: "0.3rem", color: "#16a34a", fontWeight: 700 }}>
                 {kem.derived_aes_key_bits}-bit (HKDF-SHA256)
               </div>
             </div>

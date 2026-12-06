@@ -1,4 +1,4 @@
-export default function StatCard({ label, value, sub, icon: Icon, accent = "#38bdf8" }) {
+export default function StatCard({ label, value, sub, icon: Icon, accent = "#2563eb" }) {
   return (
     <div className="stat-card">
       <div>
@@ -13,7 +13,7 @@ export default function StatCard({ label, value, sub, icon: Icon, accent = "#38b
           style={{
             padding: "0.55rem",
             borderRadius: "10px",
-            background: "rgba(56, 189, 248, 0.1)",
+            background: "#eff6ff",
             color: accent,
           }}
         >

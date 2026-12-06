@@ -46,9 +46,9 @@ export default function Layout() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <ShieldCheck size={28} color="#38bdf8" />
+          <ShieldCheck size={28} color="#2563eb" />
           <div>
-            <h1>Quantum IIoT</h1>
+            <h1>Quantum Shield</h1>
             <span>PQC Security Suite</span>
           </div>
         </div>

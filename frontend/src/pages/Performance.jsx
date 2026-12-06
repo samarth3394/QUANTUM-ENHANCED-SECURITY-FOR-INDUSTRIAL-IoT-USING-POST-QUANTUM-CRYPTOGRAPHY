@@ -56,10 +56,10 @@ export default function Performance() {
           <div style={{ height: "270px" }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={results}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="algorithm" stroke="#64748b" fontSize={10} />
                 <YAxis stroke="#64748b" fontSize={11} />
-                <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
+                <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", color: "#0f172a" }} />
                 <Legend />
                 <Bar dataKey="keygen_ms" name="Keygen (ms)" fill="#38bdf8" />
                 <Bar dataKey="operation_ms" name="Sign / Enc (ms)" fill="#a855f7" />
@@ -76,10 +76,10 @@ export default function Performance() {
           <div style={{ height: "270px" }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={results}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="algorithm" stroke="#64748b" fontSize={10} />
                 <YAxis stroke="#64748b" fontSize={11} />
-                <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
+                <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", color: "#0f172a" }} />
                 <Legend />
                 <Bar dataKey="public_key_bytes" name="Public Key (B)" fill="#f59e0b" />
                 <Bar dataKey="ciphertext_or_sig_bytes" name="Ciphertext / Sig (B)" fill="#ef4444" />
