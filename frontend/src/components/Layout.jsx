@@ -15,7 +15,7 @@ import {
 import { authAPI } from "../services/api";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/devices", label: "IoT Devices", icon: Cpu },
   { to: "/sensors", label: "Sensor Monitoring", icon: Activity },
   { to: "/pqc", label: "PQC Key Management", icon: KeyRound },
@@ -38,7 +38,7 @@ export default function Layout() {
     } finally {
       localStorage.removeItem("iiot_token");
       localStorage.removeItem("iiot_user");
-      navigate("/login");
+      navigate("/");
     }
   };
 

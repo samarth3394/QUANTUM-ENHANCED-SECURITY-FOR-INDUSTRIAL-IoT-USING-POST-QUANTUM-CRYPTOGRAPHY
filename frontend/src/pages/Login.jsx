@@ -18,7 +18,7 @@ export default function Login() {
       const res = await authAPI.login(username, password);
       localStorage.setItem("iiot_token", res.data.token);
       localStorage.setItem("iiot_user", JSON.stringify(res.data.user));
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.error || "Login failed. Check Flask backend.");
     } finally {
