@@ -1,288 +1,256 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Activity,
-  ArrowRight,
   BarChart3,
   CheckCircle2,
   Cpu,
-  Droplets,
-  Factory,
-  Gauge,
-  Home,
+  KeyRound,
+  LayoutDashboard,
   Lock,
-  MonitorCheck,
-  Play,
-  Rocket,
-  Shield,
+  PenTool,
+  Search,
+  ShieldAlert,
   ShieldCheck,
-  Thermometer,
-  User,
   Wifi,
 } from "lucide-react";
 import "../styles/landing.css";
 
 const FEATURES = [
   {
-    title: "Post-Quantum Cryptography",
-    sub: "ML-KEM & ML-DSA",
-    icon: Shield,
-    bg: "#dbeafe",
+    title: "ML-KEM-768 Key Exchange",
+    desc: "NIST FIPS 203 quantum-safe key encapsulation + HKDF-SHA256.",
+    icon: KeyRound,
     color: "#2563eb",
   },
   {
-    title: "Industrial IoT Simulation",
-    sub: "Real-time Sensor Data",
-    icon: Cpu,
-    bg: "#dcfce7",
-    color: "#16a34a",
-  },
-  {
-    title: "End-to-End Encryption",
-    sub: "AES-256-GCM",
+    title: "AES-256-GCM Encryption",
+    desc: "Unique 96-bit nonce per reading with authentication tag checks.",
     icon: Lock,
-    bg: "#f3e8ff",
-    color: "#9333ea",
+    color: "#7c3aed",
   },
   {
-    title: "Threat Detection",
-    sub: "Block & Alert Attacks",
-    icon: ShieldCheck,
-    bg: "#dcfce7",
+    title: "ML-DSA-65 Signatures",
+    desc: "NIST FIPS 204 post-quantum signing to block tampered packets.",
+    icon: PenTool,
+    color: "#0284c7",
+  },
+  {
+    title: "Virtual IIoT & IDS",
+    desc: "5 simulated sensors with replay, rogue-device, and anomaly detection.",
+    icon: ShieldAlert,
     color: "#16a34a",
   },
   {
-    title: "Smart Dashboard",
-    sub: "Monitor & Analyze",
+    title: "PQC Benchmarks",
+    desc: "Live RSA-2048 vs ML-KEM-768 and ML-DSA-65 performance charts.",
     icon: BarChart3,
-    bg: "#ffedd5",
     color: "#ea580c",
   },
 ];
 
-const WORKFLOW = [
-  { num: "1. Simulate", sub: "Industrial Sensors", icon: Factory, bg: "#dbeafe", color: "#2563eb" },
-  { num: "2. Establish PQC", sub: "Secure Key", icon: ShieldCheck, bg: "#dcfce7", color: "#16a34a" },
-  { num: "3. Encrypt & Sign", sub: "Sensor Data", icon: Lock, bg: "#f3e8ff", color: "#9333ea" },
-  { num: "4. Monitor & Detect", sub: "Security Threats", icon: MonitorCheck, bg: "#dcfce7", color: "#16a34a" },
-  { num: "5. Ensure Safe", sub: "Communication", icon: CheckCircle2, bg: "#ffedd5", color: "#ea580c" },
-];
-
 export default function LandingPage() {
   const navigate = useNavigate();
+  const [quickInput, setQuickInput] = useState("");
   const isLoggedIn = Boolean(localStorage.getItem("iiot_token"));
 
-  const goPrimary = () => {
+  const handleLaunch = (e) => {
+    if (e) e.preventDefault();
     navigate(isLoggedIn ? "/dashboard" : "/login");
   };
 
   return (
-    <div className="landing-root" id="home">
-      <div className="landing-container">
-        {/* Top Navbar */}
-        <header className="landing-nav">
-          <a href="#home" className="landing-brand">
-            <div className="landing-brand-icon">
-              <ShieldCheck size={24} />
-            </div>
-            <div>
-              <div className="landing-brand-title">Quantum IoT Shield</div>
-              <div className="landing-brand-sub">— Secure • Monitor • Protect —</div>
-            </div>
+    <div className="sky-landing" id="home">
+      <div className="sky-container">
+        {/* Top Navigation */}
+        <header className="sky-nav">
+          <a href="#home" className="sky-brand">
+            <ShieldCheck size={22} />
+            <span>QUANTUM SHIELD</span>
           </a>
 
-          <nav className="landing-links">
-            <a href="#home" className="landing-link active">
-              <Home size={15} /> Home
-            </a>
-            <a href="#features" className="landing-link">Features</a>
-            <a href="#how-it-works" className="landing-link">About</a>
-            <a href="#technology" className="landing-link">Technology</a>
-            <a href="#contact" className="landing-link">Contact</a>
+          <nav className="sky-links">
+            <a href="#home" className="sky-link active">Home</a>
+            <a href="#features" className="sky-link">Features</a>
+            <a href="#preview" className="sky-link">Dashboard</a>
+            <a href="#architecture" className="sky-link">Architecture</a>
+            <a href="#contact" className="sky-link">Contact</a>
           </nav>
 
-          <button className="landing-login-btn" onClick={goPrimary}>
-            <User size={16} />
-            {isLoggedIn ? "Dashboard" : "Login"}
+          <button className="sky-nav-btn" onClick={handleLaunch}>
+            {isLoggedIn ? "Open Dashboard" : "Sign In"}
           </button>
         </header>
 
-        {/* Hero Section */}
-        <section className="landing-hero">
-          <div>
-            <div className="hero-pill">
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#16a34a" }} />
-              Next-Gen Security for Smart Industry
-            </div>
-            <h1 className="hero-title">
-              Quantum Enhanced Security for Industrial IoT
-            </h1>
-            <p className="hero-subtitle">
-              Leveraging Post-Quantum Cryptography to protect industrial systems in the era of
-              quantum computing.
-            </p>
-            <div className="hero-actions">
-              <button className="btn-primary-pill" onClick={goPrimary}>
-                <Rocket size={17} /> Get Started <ArrowRight size={16} />
-              </button>
-              <a href="#how-it-works" className="btn-outline-pill" style={{ textDecoration: "none" }}>
-                <Play size={16} /> Watch Demo
-              </a>
-            </div>
-          </div>
+        {/* Centered Atmospheric Hero */}
+        <section className="sky-hero">
+          <h1 className="sky-hero-title">
+            Your Sensors. Your Keys.
+            <br />
+            Quantum Security is here.
+          </h1>
+          <p className="sky-hero-sub">
+            Built on NIST-standardized Post-Quantum Cryptography, we ensure your
+            industrial IoT telemetry is always protected.
+          </p>
 
-          <div className="hero-visual">
-            <div className="shield-center">
-              <Wifi size={34} color="#3b82f6" style={{ marginBottom: "0.4rem" }} />
-              <div className="shield-ring" />
-              <div className="shield-ring-2" />
-              <div className="shield-glow">
-                <Lock size={52} />
+          <form className="sky-pill-form" onSubmit={handleLaunch}>
+            <input
+              className="sky-pill-input"
+              type="text"
+              placeholder="admin@quantum-iiot.local"
+              value={quickInput}
+              onChange={(e) => setQuickInput(e.target.value)}
+            />
+            <button type="submit" className="sky-pill-cta">
+              {isLoggedIn ? "Open Console" : "Launch Console"}
+            </button>
+          </form>
+        </section>
+
+        {/* Centered Frosted-Glass Dashboard Preview */}
+        <section id="preview" className="glass-frame">
+          <div className="glass-app">
+            <aside className="glass-sidebar">
+              <div className="glass-side-brand">
+                <ShieldCheck size={18} color="#2563eb" />
+                <span>Quantum IIoT</span>
               </div>
-            </div>
-
-            <div className="sensor-float-card" style={{ top: "14%", left: "4%" }}>
-              <Thermometer size={22} color="#2563eb" />
-              <div>
-                <div className="sensor-float-label">Temp</div>
-                <div className="sensor-float-value">78°C</div>
+              <div className="glass-side-item active">
+                <LayoutDashboard size={15} /> Overview
               </div>
-            </div>
-
-            <div className="sensor-float-card" style={{ bottom: "16%", left: "0%" }}>
-              <Gauge size={22} color="#1d4ed8" />
-              <div>
-                <div className="sensor-float-label">Pressure</div>
-                <div className="sensor-float-value">2.8 bar</div>
+              <div className="glass-side-item">
+                <Cpu size={15} /> IoT Devices
               </div>
-            </div>
-
-            <div className="sensor-float-card" style={{ top: "16%", right: "2%" }}>
-              <Droplets size={22} color="#0284c7" />
-              <div>
-                <div className="sensor-float-label">Humidity</div>
-                <div className="sensor-float-value">65%</div>
+              <div className="glass-side-item">
+                <Activity size={15} /> Live Sensors
               </div>
-            </div>
+              <div className="glass-side-item">
+                <KeyRound size={15} /> ML-KEM Keys
+              </div>
+              <div className="glass-side-item">
+                <Lock size={15} /> AES-256-GCM
+              </div>
+              <div className="glass-side-item">
+                <ShieldAlert size={15} /> Attack Sim
+              </div>
+            </aside>
 
-            <div className="sensor-float-card" style={{ bottom: "14%", right: "0%" }}>
-              <Activity size={22} color="#2563eb" />
-              <div>
-                <div className="sensor-float-label">Vibration</div>
-                <div className="sensor-float-value">0.45 g</div>
+            <div className="glass-main">
+              <div className="glass-topbar">
+                <div className="glass-search">
+                  <Search size={14} />
+                  <span>Search sensors, keys, alerts...</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.78rem", color: "#475569" }}>
+                  <span style={{ background: "#dcfce7", color: "#15803d", padding: "0.2rem 0.6rem", borderRadius: 999, fontWeight: 600 }}>
+                    PQC Active
+                  </span>
+                  <strong>admin</strong>
+                </div>
+              </div>
+
+              <div className="glass-grid">
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                  <div className="pqc-vault-card">
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <span style={{ fontSize: "0.75rem", fontWeight: 700, color: "#1e40af" }}>
+                        ML-KEM-768 SESSION KEY
+                      </span>
+                      <Wifi size={16} color="#1d4ed8" />
+                    </div>
+                    <div style={{ fontFamily: "monospace", fontSize: "0.95rem", fontWeight: 700, letterSpacing: "0.06em" }}>
+                      FIPS-203 •••• •••• 256-BIT
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "#334155" }}>
+                      <span>HKDF-SHA256 + AES-GCM</span>
+                      <strong>VERIFIED</strong>
+                    </div>
+                  </div>
+
+                  <div className="mini-stat-grid">
+                    <div className="mini-card">
+                      <div style={{ fontSize: "0.72rem", color: "#64748b" }}>Virtual Sensors</div>
+                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "#0f172a" }}>5 Online</div>
+                    </div>
+                    <div className="mini-card">
+                      <div style={{ fontSize: "0.72rem", color: "#64748b" }}>Attacks Blocked</div>
+                      <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "#16a34a" }}>100% IDS</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="spark-card">
+                  <div>
+                    <div style={{ fontSize: "0.76rem", color: "#64748b" }}>Boiler Temp (IIOT-TEMP-01)</div>
+                    <div style={{ fontSize: "1.65rem", fontWeight: 800, color: "#0f172a" }}>46.8 °C</div>
+                  </div>
+                  <svg viewBox="0 0 260 85" style={{ width: "100%", height: "85px" }}>
+                    <path
+                      d="M 5 60 Q 45 25, 85 52 T 165 30 T 255 42"
+                      fill="none"
+                      stroke="#3b82f6"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="165" cy="30" r="5" fill="#1d4ed8" />
+                  </svg>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "#64748b" }}>
+                    <span>ML-DSA-65 Signed</span>
+                    <span style={{ color: "#16a34a", fontWeight: 600 }}>Normal Range</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mini-events">
+                <div className="mini-event-row">
+                  <span style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontWeight: 600 }}>
+                    <CheckCircle2 size={14} color="#16a34a" /> ML-KEM-768 Key Exchange Completed
+                  </span>
+                  <span style={{ color: "#64748b" }}>1184 B PK • 0.08 ms</span>
+                </div>
+                <div className="mini-event-row">
+                  <span style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontWeight: 600 }}>
+                    <ShieldAlert size={14} color="#ef4444" /> Replay Attack Blocked by IDS
+                  </span>
+                  <span style={{ color: "#ef4444", fontWeight: 600 }}>Rejected</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5 Feature Cards */}
-        <section id="features" className="features-row">
-          {FEATURES.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div className="feature-card" key={f.title}>
-                <div className="feature-icon-box" style={{ background: f.bg, color: f.color }}>
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.92rem", color: "#0f172a" }}>
+        {/* Features Section */}
+        <section id="features" className="sky-section">
+          <h2 className="sky-section-title">Post-Quantum Security Capabilities</h2>
+          <p className="sky-section-sub">
+            End-to-end software simulation protecting Industrial IoT without physical hardware
+          </p>
+          <div className="sky-features">
+            {FEATURES.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div className="sky-feature-card" key={f.title}>
+                  <Icon size={22} color={f.color} style={{ marginBottom: "0.65rem" }} />
+                  <div style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.3rem" }}>
                     {f.title}
                   </div>
-                  <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "0.15rem" }}>
-                    {f.sub}
+                  <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.5 }}>
+                    {f.desc}
                   </div>
-                </div>
-              </div>
-            );
-          })}
-        </section>
-
-        {/* How It Works */}
-        <section id="how-it-works" className="how-section">
-          <div>
-            <div style={{ width: 32, height: 3, background: "#2563eb", borderRadius: 2, marginBottom: "0.75rem" }} />
-            <h2 style={{ fontSize: "1.55rem", fontWeight: 800, color: "#0f172a", marginBottom: "0.5rem" }}>
-              How It Works?
-            </h2>
-            <p style={{ fontSize: "0.92rem", color: "#475569", marginBottom: "1.15rem" }}>
-              A secure and intelligent workflow for industrial IoT systems.
-            </p>
-            <button
-              className="btn-outline-pill"
-              style={{ padding: "0.55rem 1.15rem", fontSize: "0.86rem" }}
-              onClick={goPrimary}
-            >
-              Learn More <ArrowRight size={15} />
-            </button>
-          </div>
-
-          <div className="workflow-steps">
-            {WORKFLOW.map((step, idx) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.num} style={{ display: "flex", alignItems: "center", flex: 1 }}>
-                  <div className="workflow-step">
-                    <div className="workflow-circle" style={{ background: step.bg, color: step.color }}>
-                      <Icon size={24} />
-                    </div>
-                    <div style={{ fontWeight: 700, fontSize: "0.84rem", color: "#0f172a" }}>
-                      {step.num}
-                    </div>
-                    <div style={{ fontSize: "0.76rem", color: "#64748b" }}>{step.sub}</div>
-                  </div>
-                  {idx < WORKFLOW.length - 1 && (
-                    <ArrowRight size={18} color="#94a3b8" style={{ flexShrink: 0 }} />
-                  )}
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* Bottom CTA Banner */}
-        <section className="cta-banner">
-          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
-            <div
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: 10,
-                background: "#dcfce7",
-                color: "#16a34a",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <ShieldCheck size={20} />
-            </div>
-            <strong style={{ fontSize: "1.02rem", color: "#0f172a" }}>
-              Building a Quantum-Safe Future for Industrial Automation
-            </strong>
-          </div>
-          <button className="btn-primary-pill" onClick={goPrimary}>
-            Explore Dashboard <ArrowRight size={16} />
-          </button>
-        </section>
-
-        {/* Technology & Contact Footer */}
-        <footer className="landing-footer" id="technology">
+        {/* Footer */}
+        <footer className="sky-footer" id="architecture">
           <div>
-            <strong style={{ color: "#0f172a" }}>Post-Quantum Standards</strong>
-            <p style={{ marginTop: "0.35rem" }}>
-              NIST FIPS 203 (ML-KEM-768), NIST FIPS 204 (ML-DSA-65), HKDF-SHA256, and AES-256-GCM.
-            </p>
-          </div>
-          <div>
-            <strong style={{ color: "#0f172a" }}>Software Stack</strong>
-            <p style={{ marginTop: "0.35rem" }}>
-              Python Flask REST API, SQLite Audit Database, React.js, Vite, Axios, and Recharts.
-            </p>
+            <strong>Quantum-Enhanced Industrial IoT Security</strong> — NIST FIPS 203 &amp; FIPS 204
           </div>
           <div id="contact">
-            <strong style={{ color: "#0f172a" }}>Academic Project</strong>
-            <p style={{ marginTop: "0.35rem" }}>
-              Final Year Engineering Project — Quantum-Enhanced Security for Industrial IoT.
-            </p>
+            Final Year Engineering Project • Flask + SQLite + React.js
           </div>
         </footer>
       </div>
