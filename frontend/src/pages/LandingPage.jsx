@@ -72,8 +72,10 @@ export default function LandingPage() {
           <nav className="sky-links">
             <a href="#home" className="sky-link active">Home</a>
             <a href="#features" className="sky-link">Features</a>
+            <a href="#how-it-works" className="sky-link">How It Works</a>
             <a href="#preview" className="sky-link">Platform</a>
             <a href="#pricing" className="sky-link">Pricing</a>
+            <a href="#faq" className="sky-link">FAQ</a>
           </nav>
 
           <div style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
@@ -111,14 +113,49 @@ export default function LandingPage() {
             <input
               className="sky-pill-input"
               type="text"
-              placeholder="admin@quantum-iiot.local"
+              placeholder="work@yourcompany.com"
               value={quickInput}
               onChange={(e) => setQuickInput(e.target.value)}
             />
             <button type="submit" className="sky-pill-cta">
-              {isLoggedIn ? "Open Console" : "Launch Console"}
+              {isLoggedIn ? "Open Console" : "Start Free Trial"}
             </button>
           </form>
+
+          {/* SaaS Trust Metrics Strip */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+              gap: "0.9rem",
+              marginTop: "2rem",
+              maxWidth: "820px",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
+          >
+            {[
+              { value: "FIPS 203 & 204", label: "NIST PQC Standards" },
+              { value: "< 0.2 ms", label: "ML-KEM-768 Handshake" },
+              { value: "100% Cloud", label: "Zero Hardware Required" },
+              { value: "AES-256-GCM", label: "Authenticated Telemetry" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                style={{
+                  background: "rgba(255, 255, 255, 0.18)",
+                  backdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.3)",
+                  borderRadius: "14px",
+                  padding: "0.75rem 1rem",
+                  color: "#ffffff",
+                }}
+              >
+                <div style={{ fontWeight: 800, fontSize: "1.05rem" }}>{stat.value}</div>
+                <div style={{ fontSize: "0.76rem", opacity: 0.9 }}>{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Centered Frosted-Glass Dashboard Preview */}
@@ -257,6 +294,66 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* How It Works */}
+        <section id="how-it-works" className="sky-section">
+          <h2 className="sky-section-title">Deploy Quantum-Safe IoT in 3 Steps</h2>
+          <p className="sky-section-sub">
+            From zero setup to encrypted, signed industrial telemetry in under two minutes
+          </p>
+          <div className="sky-features" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))" }}>
+            {[
+              {
+                step: "01",
+                title: "Provision Virtual or Edge Sensors",
+                desc: "Use 1-click software-simulated sensors or connect physical gateways with a scoped qsh_live_ API key.",
+              },
+              {
+                step: "02",
+                title: "Quantum-Safe Key Exchange & Signing",
+                desc: "Every session establishes keys via ML-KEM-768 + HKDF-SHA256 and signs packets using ML-DSA-65.",
+              },
+              {
+                step: "03",
+                title: "Live IDS & Quota Monitoring",
+                desc: "Automatically block replay attacks, tampered payloads, and rogue devices while tracking fleet quotas.",
+              },
+            ].map((item) => (
+              <div className="sky-feature-card" key={item.step}>
+                <div style={{ fontSize: "0.75rem", fontWeight: 800, color: "#2563eb", marginBottom: "0.4rem" }}>
+                  STEP {item.step}
+                </div>
+                <div style={{ fontWeight: 700, fontSize: "0.98rem", marginBottom: "0.35rem" }}>
+                  {item.title}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.55 }}>
+                  {item.desc}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Industry Use Cases */}
+        <section className="sky-section">
+          <h2 className="sky-section-title">Built for Critical Industrial Fleets</h2>
+          <p className="sky-section-sub">
+            Protect long-lifecycle OT/IIoT deployments against "Harvest Now, Decrypt Later" quantum threats
+          </p>
+          <div className="sky-features" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+            {[
+              { title: "Smart Manufacturing", desc: "Secure CNC thermal, hydraulic pressure, and turbine vibration telemetry." },
+              { title: "Energy & Smart Grids", desc: "Authenticate substation voltage monitors and remote grid controllers." },
+              { title: "Pharma Cold-Chain", desc: "Guarantee tamper-proof cleanroom humidity and storage logs." },
+              { title: "Hazardous Gas Monitoring", desc: "Instant anomaly alerts and verified sensor integrity for safety systems." },
+            ].map((uc) => (
+              <div className="sky-feature-card" key={uc.title}>
+                <div style={{ fontWeight: 700, fontSize: "0.94rem", marginBottom: "0.3rem" }}>{uc.title}</div>
+                <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.5 }}>{uc.desc}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Pricing Section */}
         <section id="pricing" className="sky-section">
           <h2 className="sky-section-title">Simple, Transparent SaaS Pricing</h2>
@@ -324,6 +421,67 @@ export default function LandingPage() {
                 </button>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section id="faq" className="sky-section">
+          <h2 className="sky-section-title">Frequently Asked Questions</h2>
+          <p className="sky-section-sub">
+            Everything you need to know about QuantumShield Cloud
+          </p>
+          <div className="sky-features" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+            {[
+              {
+                q: "Do I need physical IoT hardware to use this?",
+                a: "No. QuantumShield Cloud includes 100% software-simulated industrial sensors with 1-click presets so you can test, demo, and benchmark immediately.",
+              },
+              {
+                q: "Can I connect real IoT devices or Python/Node scripts?",
+                a: "Yes. Generate an API key in the dashboard and send JSON telemetry to POST /api/v1/ingest using the X-API-Key header.",
+              },
+              {
+                q: "Which Post-Quantum algorithms are used?",
+                a: "We use NIST FIPS 203 (ML-KEM-768) for key encapsulation, HKDF-SHA256 + AES-256-GCM for encryption, and NIST FIPS 204 (ML-DSA-65) for signatures.",
+              },
+              {
+                q: "Can I upgrade or switch plans anytime?",
+                a: "Yes. Switch between Starter, Pro, and Enterprise in Billing & Plans with instant device, API call, and team seat quota updates.",
+              },
+            ].map((item) => (
+              <div className="sky-feature-card" key={item.q}>
+                <div style={{ fontWeight: 700, fontSize: "0.94rem", marginBottom: "0.35rem", color: "#0f172a" }}>
+                  {item.q}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.55 }}>{item.a}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section className="sky-section" style={{ textAlign: "center" }}>
+          <div
+            className="sky-feature-card"
+            style={{
+              padding: "2.25rem 1.5rem",
+              background: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)",
+              color: "#ffffff",
+            }}
+          >
+            <h2 style={{ fontSize: "1.65rem", fontWeight: 800, marginBottom: "0.5rem" }}>
+              Ready to secure your IoT fleet against quantum threats?
+            </h2>
+            <p style={{ fontSize: "0.92rem", opacity: 0.92, maxWidth: "560px", margin: "0 auto 1.25rem" }}>
+              Launch your free multi-tenant workspace in seconds — no credit card or physical hardware required.
+            </p>
+            <button
+              className="sky-nav-btn"
+              style={{ padding: "0.7rem 1.75rem", fontSize: "0.92rem" }}
+              onClick={() => navigate(isLoggedIn ? "/dashboard" : "/signup")}
+            >
+              {isLoggedIn ? "Go to Dashboard" : "Create Free Workspace"}
+            </button>
           </div>
         </section>
 
