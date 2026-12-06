@@ -1,16 +1,25 @@
 import { useEffect, useState } from "react";
 import { Cpu, Power } from "lucide-react";
+import VirtualFactoryView from "../components/VirtualFactoryView";
 import { iotAPI } from "../services/api";
 
 export default function Devices() {
   const [devices, setDevices] = useState([]);
+  const [readings, setReadings] = useState([]);
+  const [running, setRunning] = useState(false);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
 
   const fetchDevices = async () => {
     try {
-      const res = await iotAPI.getDevices();
-      setDevices(res.data.devices || []);
+      const [devRes, senRes, statRes] = await Promise.all([
+        iotAPI.getDevices(),
+        iotAPI.getSensors(15),
+        iotAPI.getSimulationStatus(),
+      ]);
+      setDevices(devRes.data.devices || []);
+      setReadings(senRes.data.readings || []);
+      setRunning(Boolean(statRes.data.status?.running));
     } finally {
       setLoading(false);
     }
@@ -38,6 +47,13 @@ export default function Devices() {
       </div>
 
       {msg && <div className="banner banner-info">{msg}</div>}
+
+      <VirtualFactoryView
+        devices={devices}
+        readings={readings}
+        running={running}
+        onToggleDevice={handleToggle}
+      />
 
       <div className="card">
         <div className="card-title">

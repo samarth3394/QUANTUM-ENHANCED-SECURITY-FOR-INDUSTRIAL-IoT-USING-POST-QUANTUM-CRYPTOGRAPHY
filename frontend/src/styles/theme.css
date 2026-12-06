@@ -413,3 +413,48 @@ tr:hover td {
     grid-template-columns: 1fr;
   }
 }
+
+@keyframes ledPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+@keyframes streamFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.led-live {
+  background: #16a34a;
+  box-shadow: 0 0 8px #22c55e;
+  animation: ledPulse 1.2s infinite ease-in-out;
+}
+
+.led-idle {
+  background: #2563eb;
+}
+
+.led-offline {
+  background: #94a3b8;
+}
+
+.led-alert {
+  background: #dc2626;
+  box-shadow: 0 0 10px #ef4444;
+  animation: ledPulse 0.7s infinite ease-in-out;
+}
+
+.packet-stream-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bfdbfe 0%, #2563eb 50%, #bfdbfe 100%);
+  background-size: 200% 100%;
+  animation: streamFlow 1.4s linear infinite;
+}

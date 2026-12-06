@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import VirtualFactoryView from "../components/VirtualFactoryView";
 import { iotAPI } from "../services/api";
 
 export default function SensorMonitoring() {
@@ -40,6 +41,11 @@ export default function SensorMonitoring() {
     } else {
       await iotAPI.startSimulation(2);
     }
+    loadData();
+  };
+
+  const handleToggleDevice = async (deviceId) => {
+    await iotAPI.toggleDevice(deviceId);
     loadData();
   };
 
@@ -84,6 +90,13 @@ export default function SensorMonitoring() {
           </button>
         </div>
       </div>
+
+      <VirtualFactoryView
+        devices={devices}
+        readings={readings}
+        running={running}
+        onToggleDevice={handleToggleDevice}
+      />
 
       <div className="card" style={{ marginBottom: "1.25rem" }}>
         <div className="card-title">
