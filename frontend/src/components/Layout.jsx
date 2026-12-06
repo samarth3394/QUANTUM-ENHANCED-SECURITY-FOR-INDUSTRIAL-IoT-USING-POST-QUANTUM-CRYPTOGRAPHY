@@ -1,0 +1,105 @@
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  Activity,
+  BarChart3,
+  Cpu,
+  FileWarning,
+  KeyRound,
+  LayoutDashboard,
+  Lock,
+  LogOut,
+  PenTool,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
+import { authAPI } from "../services/api";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/devices", label: "IoT Devices", icon: Cpu },
+  { to: "/sensors", label: "Sensor Monitoring", icon: Activity },
+  { to: "/pqc", label: "PQC Key Management", icon: KeyRound },
+  { to: "/encryption", label: "AES-256-GCM", icon: Lock },
+  { to: "/signature", label: "ML-DSA Signatures", icon: PenTool },
+  { to: "/attacks", label: "Attack Simulation", icon: ShieldAlert },
+  { to: "/logs", label: "Security Logs", icon: FileWarning },
+  { to: "/performance", label: "Performance", icon: BarChart3 },
+];
+
+export default function Layout() {
+  const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("iiot_user") || '{"username":"admin"}');
+
+  const handleLogout = async () => {
+    try {
+      await authAPI.logout();
+    } catch {
+      // Clear local session even if token already expired
+    } finally {
+      localStorage.removeItem("iiot_token");
+      localStorage.removeItem("iiot_user");
+      navigate("/login");
+    }
+  };
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <ShieldCheck size={28} color="#38bdf8" />
+          <div>
+            <h1>Quantum IIoT</h1>
+            <span>PQC Security Suite</span>
+          </div>
+        </div>
+
+        <nav className="nav-list">
+          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+            >
+              <Icon size={17} />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <div
+          style={{
+            borderTop: "1px solid var(--border-color)",
+            paddingTop: "0.9rem",
+            marginTop: "0.75rem",
+            fontSize: "0.75rem",
+            color: "var(--text-muted)",
+          }}
+        >
+          NIST FIPS 203 (ML-KEM-768)
+          <br />
+          NIST FIPS 204 (ML-DSA-65)
+        </div>
+      </aside>
+
+      <div className="main-area">
+        <header className="topbar">
+          <div style={{ fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+            Software-Simulated Industrial IoT Security Monitor
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <span className="badge badge-cyan">{user.username}</span>
+            <button className="btn btn-outline" onClick={handleLogout}>
+              <LogOut size={15} />
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <main className="page-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

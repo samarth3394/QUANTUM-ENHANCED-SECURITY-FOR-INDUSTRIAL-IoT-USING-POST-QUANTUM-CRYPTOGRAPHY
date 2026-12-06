@@ -1,55 +1,42 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AttackSimulation from "./pages/AttackSimulation";
+import Dashboard from "./pages/Dashboard";
+import Devices from "./pages/Devices";
+import DigitalSignature from "./pages/DigitalSignature";
+import Encryption from "./pages/Encryption";
+import Login from "./pages/Login";
+import PQCSecurity from "./pages/PQCSecurity";
+import Performance from "./pages/Performance";
+import SecurityLogs from "./pages/SecurityLogs";
+import SensorMonitoring from "./pages/SensorMonitoring";
 
-const API_BASE_URL = "http://127.0.0.1:5000";
-
-function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    axios
-      .get(`${API_BASE_URL}/api/health`)
-      .then((res) => setHealth(res.data))
-      .catch(() =>
-        setError("Backend not reachable yet. Start Flask on port 5000.")
-      );
-  }, []);
-
+export default function App() {
   return (
-    <main style={{ maxWidth: "760px", margin: "4rem auto", padding: "2rem" }}>
-      <h1 style={{ fontSize: "1.75rem", marginBottom: "0.75rem", color: "#38bdf8" }}>
-        Quantum-Enhanced Industrial IoT Security
-      </h1>
-      <p style={{ color: "#94a3b8", marginBottom: "1.5rem" }}>
-        Phase 1: Environment Setup Verification (React + Vite + Flask + PQC)
-      </p>
-
-      <section
-        style={{
-          background: "#111827",
-          border: "1px solid #1e293b",
-          borderRadius: "10px",
-          padding: "1.25rem",
-        }}
-      >
-        <h2 style={{ fontSize: "1.1rem", marginBottom: "0.75rem" }}>
-          Backend Connection Status
-        </h2>
-        {health ? (
-          <div style={{ color: "#34d399", lineHeight: 1.7 }}>
-            <div>Status: {health.status}</div>
-            <div>Backend: {health.backend}</div>
-            <div>PQC Library: {health.pqc_library}</div>
-          </div>
-        ) : (
-          <div style={{ color: error ? "#f87171" : "#fbbf24" }}>
-            {error || "Checking Flask backend at http://127.0.0.1:5000..."}
-          </div>
-        )}
-      </section>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="devices" element={<Devices />} />
+          <Route path="sensors" element={<SensorMonitoring />} />
+          <Route path="pqc" element={<PQCSecurity />} />
+          <Route path="encryption" element={<Encryption />} />
+          <Route path="signature" element={<DigitalSignature />} />
+          <Route path="attacks" element={<AttackSimulation />} />
+          <Route path="logs" element={<SecurityLogs />} />
+          <Route path="performance" element={<Performance />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
